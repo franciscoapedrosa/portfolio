@@ -14,101 +14,112 @@
 <body>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Back to top"><span>F</span><span>P</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+    <a class="brand" href="#top" aria-label="Back to top" data-i18n-aria-label="brandLabel"><span>F</span><span>P</span></a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="navLabel">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <span class="availability"><i></i> Available for opportunities</span>
+    <div class="header-actions">
+      <span class="availability"><i></i><span data-i18n="availability">Available for opportunities</span></span>
+      <label class="language-picker">
+        <span class="sr-only" data-i18n="languageLabel">Language</span>
+        <select id="language-select" aria-label="Language" data-i18n-aria-label="languageLabel">
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero section-pad">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Developer · Project manager · Lisbon</p>
-        <h1>I turn ideas into<br><em>useful products.</em></h1>
-        <p class="hero-intro">Computer Science student, full-stack developer and project manager combining technical execution, product thinking and team leadership.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Developer · Project manager · Lisbon</p>
+        <h1 data-i18n-html="hero.title">I turn ideas into<br><em>useful products.</em></h1>
+        <p class="hero-intro" data-i18n="hero.intro">Computer Science student, full-stack developer and project manager combining technical execution, product thinking and team leadership.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#work">Explore my work <span>↘</span></a>
-          <a class="text-link" href="mailto:f.pedrosa@campus.fct.unl.pt">Let's talk <span>→</span></a>
+          <a class="button primary" href="#work"><span data-i18n="hero.workCta">Explore my work</span> <span>↘</span></a>
+          <a class="text-link" href="mailto:f.pedrosa@campus.fct.unl.pt"><span data-i18n="hero.talkCta">Let's talk</span> <span>→</span></a>
         </div>
       </div>
       <div class="portrait-wrap reveal">
         <div class="portrait-frame"><img src="foto_perfil.jpeg" alt="Francisco Pedrosa" fetchpriority="high"></div>
-        <span class="portrait-tag">Based in Lisbon<br>Building everywhere</span>
+        <span class="portrait-tag" data-i18n-html="hero.tag">Based in Lisbon<br>Building everywhere</span>
         <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
       </div>
       <div class="hero-index mono">01 / PORTFOLIO</div>
     </section>
 
-    <section class="marquee" aria-label="Areas of expertise"><div>FULL-STACK DEVELOPMENT <b>✦</b> PRODUCT MINDSET <b>✦</b> PROJECT LEADERSHIP <b>✦</b> FULL-STACK DEVELOPMENT <b>✦</b> PRODUCT MINDSET <b>✦</b></div></section>
+    <section class="marquee" aria-label="Areas of expertise" data-i18n-aria-label="marqueeLabel"><div data-i18n-html="marquee">FULL-STACK DEVELOPMENT <b>✦</b> PRODUCT MINDSET <b>✦</b> PROJECT LEADERSHIP <b>✦</b> FULL-STACK DEVELOPMENT <b>✦</b> PRODUCT MINDSET <b>✦</b></div></section>
 
     <section class="projects section-pad" id="work">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">Selected work</p><h2>Projects with<br><em>real impact.</em></h2></div>
-        <p>From student platforms to business operations — I enjoy solving concrete problems with thoughtful technology.</p>
+        <div><p class="eyebrow" data-i18n="work.eyebrow">Selected work</p><h2 data-i18n-html="work.title">Projects with<br><em>real impact.</em></h2></div>
+        <p data-i18n="work.intro">From student platforms to business operations — I enjoy solving concrete problems with thoughtful technology.</p>
       </div>
       <div class="project-list">
         <article class="project-card reveal">
           <div class="project-number mono">01</div>
-          <div class="project-main"><p class="project-type">Web platform · Career</p><h3>ATEC</h3><p>A platform connecting young candidates with companies for internships and jobs, built across frontend, integration and project organisation.</p><ul><li>Next.js</li><li>React</li><li>TypeScript</li><li>Spring Boot</li></ul><a class="project-link" href="https://innova.pt/en/portfolio/atec" target="_blank" rel="noreferrer">View project <span>↗</span></a></div>
-          <a class="project-visual project-visual-atec" href="https://innova.pt/en/portfolio/atec" target="_blank" rel="noreferrer" aria-label="View the ATEC project on In-Nova">
+          <div class="project-main"><p class="project-type" data-i18n="projects.atec.type">Web platform · Career</p><h3>ATEC</h3><p data-i18n="projects.atec.description">A platform connecting young candidates with companies for internships and jobs, built across frontend, integration and project organisation.</p><ul><li>Next.js</li><li>React</li><li>TypeScript</li><li>Spring Boot</li></ul><a class="project-link" href="https://innova.pt/en/portfolio/atec" target="_blank" rel="noreferrer"><span data-i18n="projectCta">View project</span> <span>↗</span></a></div>
+          <a class="project-visual project-visual-atec" href="https://innova.pt/en/portfolio/atec" target="_blank" rel="noreferrer" aria-label="View the ATEC project on In-Nova" data-i18n-aria-label="projects.atec.label">
             <img class="project-screens" src="assets/projects/atec-screens.png" alt="ATEC mobile platform screens" loading="lazy">
             <div class="project-logo-wrap"><img src="assets/projects/atec-logo.webp" alt="ATEC"></div>
           </a>
         </article>
         <article class="project-card reveal">
           <div class="project-number mono">02</div>
-          <div class="project-main"><p class="project-type">Web app · Education</p><h3>Innovation Week</h3><p>A reliable digital experience supporting hundreds of students, with a focus on frontend structure and smooth integration.</p><ul><li>Vite</li><li>React</li><li>Firebase</li><li>Java</li></ul><a class="project-link" href="https://innova.pt/en/portfolio/iw" target="_blank" rel="noreferrer">View project <span>↗</span></a></div>
-          <a class="project-visual project-visual-iw" href="https://innova.pt/en/portfolio/iw" target="_blank" rel="noreferrer" aria-label="View the Innovation Week project on In-Nova">
+          <div class="project-main"><p class="project-type" data-i18n="projects.iw.type">Web app · Education</p><h3>Innovation Week</h3><p data-i18n="projects.iw.description">A reliable digital experience supporting hundreds of students, with a focus on frontend structure and smooth integration.</p><ul><li>Vite</li><li>React</li><li>Firebase</li><li>Java</li></ul><a class="project-link" href="https://innova.pt/en/portfolio/iw" target="_blank" rel="noreferrer"><span data-i18n="projectCta">View project</span> <span>↗</span></a></div>
+          <a class="project-visual project-visual-iw" href="https://innova.pt/en/portfolio/iw" target="_blank" rel="noreferrer" aria-label="View the Innovation Week project on In-Nova" data-i18n-aria-label="projects.iw.label">
             <img class="project-screens" src="assets/projects/innovation-week-screens.webp" alt="Innovation Week mobile app screens" loading="lazy">
             <div class="project-logo-wrap"><img src="assets/projects/innovation-week-logo.png" alt="Innovation Week 2025"></div>
           </a>
         </article>
         <article class="project-card reveal">
           <div class="project-number mono">03</div>
-          <div class="project-main"><p class="project-type">Management platform · Logistics</p><h3>Bread Delivery</h3><p>A real-business operations tool covering customers, routes, deliveries, distributors, invoices and admin workflows.</p><ul><li>Ruby on Rails</li><li>Automation</li><li>Product design</li></ul></div>
+          <div class="project-main"><p class="project-type" data-i18n="projects.bread.type">Management platform · Logistics</p><h3>Bread Delivery</h3><p data-i18n="projects.bread.description">A real-business operations tool covering customers, routes, deliveries, distributors, invoices and admin workflows.</p><ul><li>Ruby on Rails</li><li data-i18n="skills.automation">Automation</li><li data-i18n="skills.productDesign">Product design</li></ul></div>
         </article>
       </div>
     </section>
 
     <section class="about section-pad" id="about">
-      <div class="about-statement reveal"><p class="eyebrow">Beyond the code</p><h2>Build.<br>Align.<br><em>Deliver.</em></h2></div>
+      <div class="about-statement reveal"><p class="eyebrow" data-i18n="about.eyebrow">Beyond the code</p><h2 data-i18n-html="about.title">Build.<br>Align.<br><em>Deliver.</em></h2></div>
       <div class="about-content reveal">
-        <p class="lead">I enjoy turning complexity into momentum: understanding the problem, aligning teams, guiding delivery and getting useful products into users' hands.</p>
+        <p class="lead" data-i18n="about.intro">I enjoy turning complexity into momentum: understanding the problem, aligning teams, guiding delivery and getting useful products into users' hands.</p>
         <div class="experience">
-          <article class="experience-featured"><span class="mono">2026 — NOW</span><div><h3>Project Manager</h3><p>Leading two active projects at In-Nova, including the coordination of two teams within a four-team delivery structure.</p></div></article>
-          <article><span class="mono">2025 — NOW</span><div><h3>Full-Stack Junior Developer</h3><p>In-Nova — Junior Enterprise of NOVA FCT</p></div></article>
-          <article><span class="mono">2024 — 2027</span><div><h3>BSc Computer Science Engineering</h3><p>NOVA School of Science and Technology</p></div></article>
+          <article class="experience-featured"><span class="mono" data-i18n="dates.2026now">2026 — NOW</span><div><h3><span data-i18n="about.pmRole">Project Manager</span><span class="current-focus" data-i18n="about.currentFocus">CURRENT FOCUS</span></h3><p data-i18n="about.pmDescription">Leading two active projects at In-Nova, including the coordination of two teams within a four-team delivery structure.</p></div></article>
+          <article><span class="mono" data-i18n="dates.2025now">2025 — NOW</span><div><h3 data-i18n="about.devRole">Full-Stack Junior Developer</h3><p data-i18n="about.innova">In-Nova — Junior Enterprise of NOVA FCT</p></div></article>
+          <article><span class="mono">2024 — 2027</span><div><h3 data-i18n="about.degree">BSc Computer Science Engineering</h3><p data-i18n="about.university">NOVA School of Science and Technology</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="toolbox section-pad">
       <div class="toolbox-heading reveal">
-        <div><p class="eyebrow">The toolbox</p><h2>Technical depth.<br><em>Business perspective.</em></h2></div>
-        <p>A growing toolkit across engineering, delivery and product — useful for building the solution and bringing people with it.</p>
+        <div><p class="eyebrow" data-i18n="toolbox.eyebrow">The toolbox</p><h2 data-i18n-html="toolbox.title">Technical depth.<br><em>Business perspective.</em></h2></div>
+        <p data-i18n="toolbox.intro">A growing toolkit across engineering, delivery and product — useful for building the solution and bringing people with it.</p>
       </div>
       <div class="skill-groups reveal">
-        <article class="skill-group"><p class="mono">01 / LANGUAGES</p><div class="skills"><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>OCaml</span><span>C</span></div></article>
-        <article class="skill-group"><p class="mono">02 / TECHNOLOGIES</p><div class="skills"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Spring Boot</span><span>Ruby on Rails</span><span>Firebase</span><span>Docker</span><span>Kubernetes</span></div></article>
-        <article class="skill-group skill-group-accent"><p class="mono">03 / PRODUCT & DELIVERY</p><div class="skills"><span>Project Management</span><span>Team Coordination</span><span>Stakeholder Communication</span><span>Client Communication</span><span>Product Demos</span><span>Figma</span><span>Jira</span><span>Notion</span></div></article>
-        <article class="skill-group"><p class="mono">04 / TOOLS</p><div class="skills"><span>Git</span><span>GitHub</span><span>Postman</span><span>DBeaver</span><span>Microsoft Excel</span><span>OpenAI</span></div></article>
+        <article class="skill-group"><p class="mono" data-i18n="toolbox.languages">01 / LANGUAGES</p><div class="skills"><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>OCaml</span><span>C</span></div></article>
+        <article class="skill-group"><p class="mono" data-i18n="toolbox.technologies">02 / TECHNOLOGIES</p><div class="skills"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Spring Boot</span><span>Ruby on Rails</span><span>Firebase</span><span>Docker</span><span>Kubernetes</span></div></article>
+        <article class="skill-group skill-group-accent"><p class="mono" data-i18n="toolbox.product">03 / PRODUCT & DELIVERY</p><div class="skills"><span data-i18n="skills.pm">Project Management</span><span data-i18n="skills.team">Team Coordination</span><span data-i18n="skills.stakeholder">Stakeholder Communication</span><span data-i18n="skills.client">Client Communication</span><span data-i18n="skills.demos">Product Demos</span><span>Figma</span><span>Jira</span><span>Notion</span></div></article>
+        <article class="skill-group"><p class="mono" data-i18n="toolbox.tools">04 / TOOLS</p><div class="skills"><span>Git</span><span>GitHub</span><span>Postman</span><span>DBeaver</span><span>Microsoft Excel</span><span>OpenAI</span></div></article>
       </div>
     </section>
 
     <section class="contact section-pad" id="contact">
-      <p class="eyebrow reveal">Have a project or opportunity?</p>
-      <div class="contact-row reveal"><h2>Let's build something<br><em>worth using.</em></h2><a class="contact-circle" href="mailto:f.pedrosa@campus.fct.unl.pt" aria-label="Email Francisco">↗</a></div>
+      <p class="eyebrow reveal" data-i18n="contact.eyebrow">Have a project or opportunity?</p>
+      <div class="contact-row reveal"><h2 data-i18n-html="contact.title">Let's build something<br><em>worth using.</em></h2><a class="contact-circle" href="mailto:f.pedrosa@campus.fct.unl.pt" aria-label="Email Francisco" data-i18n-aria-label="contact.emailLabel">↗</a></div>
       <div class="contact-footer">
-        <p>Francisco Pedrosa<br><span>Lisbon, Portugal</span></p>
-        <div class="social-media" aria-label="Social profiles">
+        <p>Francisco Pedrosa<br><span data-i18n="contact.location">Lisbon, Portugal</span></p>
+        <div class="social-media" aria-label="Social profiles" data-i18n-aria-label="contact.socialLabel">
           <a class="linkedin" href="https://www.linkedin.com/in/francisco-amado-pedrosa-627a6632a" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452H16.89v-5.568c0-1.328-.027-3.037-1.85-3.037-1.853 0-2.136 1.445-2.136 2.94v5.665H9.351V9h3.392v1.561h.046c.472-.896 1.626-1.84 3.346-1.84 3.574 0 4.233 2.352 4.233 5.409v6.322zM5.337 7.433a1.96 1.96 0 1 1 0-3.92 1.96 1.96 0 0 1 0 3.92zM6.885 20.452H3.789V9h3.096v11.452z"/></svg></a>
           <a class="instagram" href="https://www.instagram.com/f.pedrosaaa" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.012 4.85.07 3.25.148 4.77 1.69 4.92 4.92.057 1.27.069 1.65.069 4.85s-.012 3.58-.069 4.85c-.149 3.225-1.664 4.771-4.92 4.92-1.27.057-1.65.069-4.85.069s-3.58-.012-4.85-.069c-3.26-.149-4.771-1.699-4.92-4.92-.058-1.27-.07-1.65-.07-4.85s.013-3.58.07-4.85C2.38 3.925 3.89 2.38 7.15 2.23 8.42 2.172 8.8 2.16 12 2.16zM12 0C8.74 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.74 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.74 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98C23.986 15.668 24 15.26 24 12s-.014-3.667-.072-4.947C23.731 2.7 21.31.273 16.948.073 15.668.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324A6.162 6.162 0 0 0 12 5.838zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
           <a class="github" href="https://github.com/franciscoapedrosa" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297a12 12 0 0 0-3.79 23.4c.6.113.82-.26.82-.577v-2.17c-3.34.726-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.084-.735.084-.735 1.2.084 1.83 1.23 1.83 1.23 1.07 1.83 2.81 1.3 3.5.99.107-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .297z"/></svg></a>
         </div>
-        <span class="mono">© 2026 · BUILT WITH CURIOSITY</span>
+        <span class="mono" data-i18n="footer">© 2026 · BUILT WITH CURIOSITY</span>
       </div>
     </section>
   </main>
