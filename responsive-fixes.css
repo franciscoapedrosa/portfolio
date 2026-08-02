@@ -70,7 +70,8 @@
     font-size: 9px;
     line-height: 1.6;
     letter-spacing: .1em;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
   }
 
   .hero h1 {
@@ -81,6 +82,7 @@
   }
 
   html[lang="pt"] .hero h1,
+  html[lang="es"] .hero h1,
   html[lang="de"] .hero h1,
   html[lang="fr"] .hero h1 {
     font-size: clamp(41px, 11.5vw, 56px);
@@ -230,6 +232,21 @@
   font: 8px 'DM Mono', monospace;
   letter-spacing: .1em;
   vertical-align: middle;
+}
+
+.experience-next {
+  border-top-style: dashed !important;
+  background: linear-gradient(90deg, rgba(217, 255, 63, .06), transparent 72%);
+}
+
+.experience-next > .mono { color: var(--acid) !important; }
+
+.next-marker {
+  display: inline-block;
+  margin-right: 9px;
+  color: var(--acid);
+  font-size: 18px;
+  transform: translateY(1px);
 }
 
 .toolbox-heading {
