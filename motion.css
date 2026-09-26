@@ -1,0 +1,84 @@
+/* Project layers share the same stable hit area; only their artwork moves. */
+.project-card:has(.project-visual) {
+  --project-x: 0;
+  --project-y: 0;
+  --project-lift: 0px;
+}
+.project-card:has(.project-visual):hover { padding-left: 0; padding-right: 0; }
+.project-card .project-visual,
+.project-card:hover .project-visual { transform: none; perspective: 900px; }
+.project-visual .project-screens {
+  transform: translate3d(calc(var(--project-x) * 10px), calc(var(--project-y) * 7px - var(--project-lift)), 0)
+    rotateX(calc(var(--project-y) * -4deg)) rotateY(calc(var(--project-x) * 5deg));
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
+}
+.project-visual .project-logo-wrap {
+  transform: translate3d(calc(var(--project-x) * -5px), calc(var(--project-y) * -4px), 0);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .4s ease;
+}
+.project-link:hover span { transform: none; }
+.project-link span:last-child { display: inline-block; }
+.project-card:focus-within { --project-lift: 10px; }
+.project-card:focus-within .project-logo-wrap { opacity: .9; }
+.project-card:focus-within .project-link span:last-child { transform: translate(3px,-3px); }
+.project-visual:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover { --project-lift: 14px; }
+  .project-card:hover .project-screens { filter: drop-shadow(0 28px 22px rgba(0,0,0,.25)); }
+  .project-card:hover .project-logo-wrap { opacity: .9; }
+  .project-card:hover .project-link span:last-child { transform: translate(3px,-3px); }
+}
+@media (hover: none) {
+  .project-card.visible .project-screens { animation: project-arrive .8s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes project-arrive {
+    from { transform: translateY(14px) scale(.97); }
+    to { transform: none; }
+  }
+}
+
+/* Unenhanced / reduced-motion timelines retain the complete static line. */
+.experience.timeline-motion::before {
+  top: var(--line-top);
+  bottom: auto;
+  height: var(--line-height);
+  background: rgba(217,255,63,.13);
+  box-shadow: none;
+}
+.experience.timeline-motion::after {
+  content: '';
+  position: absolute;
+  top: var(--line-top);
+  left: 5px;
+  width: 2px;
+  height: var(--line-height);
+  background: linear-gradient(var(--acid), #b9e52b);
+  box-shadow: 0 0 12px rgba(217,255,63,.35);
+  transform-origin: top;
+  transform: scaleY(var(--timeline-progress, 0));
+  pointer-events: none;
+}
+.experience.timeline-motion article::before {
+  z-index: 1;
+  background: var(--ink) !important;
+  border-color: rgba(217,255,63,.28);
+  box-shadow: none !important;
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.experience.timeline-motion article.is-reached::before {
+  border-color: var(--acid);
+  background: var(--acid) !important;
+  box-shadow: 0 0 0 5px rgba(217,255,63,.1), 0 0 16px rgba(217,255,63,.28) !important;
+}
+@media (max-width: 560px) {
+  .experience.timeline-motion::after { left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-screens,
+  .project-card .project-logo-wrap,
+  .project-card .project-link span:last-child {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+  .experience article > div { transition: none; transform: none !important; }
+}

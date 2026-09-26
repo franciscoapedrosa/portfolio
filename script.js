@@ -220,12 +220,61 @@ const applyLanguage = (language) => {
   });
 
   document.getElementById('language-select').value = selectedLanguage;
-  localStorage.setItem('portfolio-language', selectedLanguage);
+  try { localStorage.setItem('portfolio-language', selectedLanguage); } catch { /* Private browsing may restrict storage. */ }
 };
 
 const languageSelect = document.getElementById('language-select');
-languageSelect.addEventListener('change', (event) => applyLanguage(event.target.value));
-applyLanguage(localStorage.getItem('portfolio-language') || 'en');
+let pendingLanguage = null;
+let changingLanguage = false;
+languageSelect.addEventListener('change', async (event) => {
+  pendingLanguage = event.target.value;
+  if (changingLanguage) return;
+  changingLanguage = true;
+  const main = document.querySelector('main');
+  try {
+    while (pendingLanguage) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const language = pendingLanguage;
+        pendingLanguage = null;
+        applyLanguage(language);
+        continue;
+      }
+      // Fade out before changing layout; queued selections use the latest choice.
+      const fadeOut = main.animate([{ opacity: 1 }, { opacity: .08 }], { duration: 110, fill: 'forwards' });
+      await fadeOut.finished;
+      const language = pendingLanguage;
+      pendingLanguage = null;
+      const sections = [...document.querySelectorAll('main > section')];
+      const heights = sections.map(section => section.getBoundingClientRect().height);
+      const anchor = [...document.querySelectorAll('.hero, .section-heading, .project-card, .about-statement, .experience article, .skill-group, .contact')]
+        .find(element => element.getBoundingClientRect().bottom > 120);
+      const anchorTop = anchor?.getBoundingClientRect().top;
+      applyLanguage(language);
+      const animations = sections.map((section, i) => {
+        const height = section.getBoundingClientRect().height;
+        if (Math.abs(height - heights[i]) < 1) return null;
+        return section.animate([{ height: `${heights[i]}px` }, { height: `${height}px` }], {
+          duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)'
+        });
+      }).filter(Boolean);
+      // Preserve the visible section when translations above it change height.
+      if (anchor && scrollY > 100) window.scrollBy({ top: anchor.getBoundingClientRect().top - anchorTop, behavior: 'instant' });
+      const transitionScrollY = scrollY;
+      fadeOut.cancel();
+      const fadeIn = main.animate([{ opacity: .08 }, { opacity: 1 }], { duration: 230 });
+      await Promise.all([fadeIn.finished, ...animations.map(animation => animation.finished)]);
+      if (anchor && transitionScrollY > 100 && Math.abs(scrollY - transitionScrollY) < 2) {
+        window.scrollBy({ top: anchor.getBoundingClientRect().top - anchorTop, behavior: 'instant' });
+      }
+      document.dispatchEvent(new Event('portfolio:languagechange'));
+    }
+  } finally {
+    changingLanguage = false;
+  }
+});
+let storedLanguage = 'en';
+try { storedLanguage = localStorage.getItem('portfolio-language') || 'en'; } catch { /* Use English when storage is unavailable. */ }
+applyLanguage(storedLanguage);
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
