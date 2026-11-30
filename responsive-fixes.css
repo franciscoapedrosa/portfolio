@@ -410,3 +410,33 @@
   .experience h3 { line-height: 1.35; }
   .experience p { line-height: 1.55; }
 }
+
+/* Give the landscape cover the same breathing room as the project mockups.
+   Keep its original proportions so the embedded text is never cropped. */
+.project-visual.project-visual-bread {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 340px;
+  padding: 24px;
+}
+
+.project-visual-bread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+  .project-visual.project-visual-bread {
+    grid-column: 2;
+    justify-self: start;
+    width: min(100%, 280px);
+    height: auto;
+    margin-top: 0;
+    padding: 8px 0;
+  }
+}
